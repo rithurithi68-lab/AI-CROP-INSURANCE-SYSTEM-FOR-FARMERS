@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Officer Dashboard</title>
+
+<style>
+body{
+    font-family: Arial;
+    background:#f4f9f4;
+}
+
+/* HEADER */
+.header{
+    background:#2e7d32;
+    color:white;
+    padding:20px;
+    text-align:center;
+    font-size:28px;
+    font-weight:bold;
+}
+
+/* TABLE */
+table{
+    width:90%;
+    margin:30px auto;
+    border-collapse:collapse;
+    background:white;
+    box-shadow:0px 5px 15px rgba(0,0,0,0.2);
+}
+
+th,td{
+    padding:12px;
+    border:1px solid #ddd;
+    text-align:center;
+}
+
+th{
+    background:#4caf50;
+    color:white;
+}
+
+tr:hover{
+    background:#f1f1f1;
+}
+
+a{
+    text-decoration:none;
+    color:#2e7d32;
+    font-weight:bold;
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="header">
+🌾 Agri Officer Dashboard
+</div>
+
+<table>
+
+<tr>
+<th>ID</th>
+<th>Farmer</th>
+<th>Crop</th>
+<th>Damage</th>
+<th>Status</th>
+<th>View</th>
+</tr>
+
+{% for row in data %}
+<tr>
+<td>{{row[0]}}</td>
+<td>{{row[1]}}</td>
+<td>{{row[2]}}</td>
+<td>{{row[3]}}</td>
+
+<td>
+<a href="/view/{{row[0]}}">View</a>
+</td>
+</tr>
+{% endfor %}
+
+</table>
+
+</body>
+</html>

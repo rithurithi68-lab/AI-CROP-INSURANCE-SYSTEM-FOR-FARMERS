@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Farmer Full Details</title>
+
+<style>
+body{
+    font-family:Arial;
+    background:#f4f9f4;
+}
+
+.container{
+    width:900px;
+    margin:30px auto;
+    background:white;
+    padding:20px;
+    border-radius:10px;
+    box-shadow:0px 5px 15px rgba(0,0,0,0.2);
+}
+
+h2{ color:#2e7d32; }
+
+img{
+    width:300px;
+    border-radius:10px;
+}
+
+.box{
+    margin-bottom:15px;
+    padding:10px;
+    background:#f1f8f1;
+}
+
+.button{
+    padding:10px 15px;
+    color:white;
+    text-decoration:none;
+    border-radius:5px;
+}
+
+.approve{ background:green; }
+.reject{ background:red; }
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>🌾 Farmer & Crop Details</h2>
+
+<div class="box">
+<b>Name:</b> {{farmer[1]}} <br>
+<b>Father Name:</b> {{farmer[2]}} <br>
+<b>Mobile:</b> {{farmer[3]}} <br>
+<b>Village:</b> {{farmer[5]}} <br>
+<b>District:</b> {{farmer[7]}}
+</div>
+
+<div class="box">
+<b>Land Area:</b> {{farmer[11]}} <br>
+<b>Crop:</b> {{farmer[12]}} <br>
+<b>Sowing Date:</b> {{farmer[13]}}
+</div>
+
+<h2>🤖 AI Analysis</h2>
+
+<div class="box">
+<b>Damage:</b> {{report[3]}} <br>
+<b>Description:</b> {{report[5]}}
+</div>
+
+<img src="{{ url_for('static', filename='uploads/' + report[4]) }}">
+
+<br><br>
+
+<a href="/approve/{{report[0]}}" class="button approve">Approve Insurance</a>
+<a href="/reject/{{report[0]}}" class="button reject">Reject</a>
+
+</div>
+
+</body>
+</html>

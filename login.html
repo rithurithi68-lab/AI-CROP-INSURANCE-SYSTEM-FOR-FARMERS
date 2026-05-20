@@ -1,0 +1,175 @@
+<!DOCTYPE html><html><head><title>CROPIC Login</title><style>
+
+body{
+margin:0;
+font-family:Arial, Helvetica, sans-serif;
+background:#f6f9f8;
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+}
+
+/* very light agriculture background */
+
+body::before{
+content:"";
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background-image:url("https://images.unsplash.com/photo-1500382017468-9049fed747ef");
+background-size:cover;
+background-position:center;
+opacity:15;
+z-index:-1;
+}
+
+/* government header */
+
+.header{
+position:absolute;
+top:25px;
+text-align:center;
+width:100%;
+font-size:14px;
+color:#444;
+}
+
+.header strong{
+display:block;
+font-size:16px;
+font-weight:bold;
+}
+
+/* login card */
+
+.card{
+
+width:400px;
+background:white;
+padding:35px;
+border-radius:14px;
+box-shadow:0 8px 25px rgba(0,0,0,0.1);
+
+}
+
+/* logo circle */
+
+.logo{
+
+width:60px;
+height:60px;
+background:#e8f5e9;
+border-radius:50%;
+display:flex;
+justify-content:center;
+align-items:center;
+margin:auto;
+font-size:28px;
+
+}
+
+.title{
+text-align:center;
+margin-top:10px;
+}
+
+.title h2{
+margin:6px 0;
+color:#1b5e20;
+}
+
+.title p{
+font-size:13px;
+color:#666;
+margin-bottom:20px;
+}
+
+/* input fields */
+
+label{
+font-size:14px;
+font-weight:bold;
+color:#333;
+}
+
+input{
+
+width:100%;
+padding:12px;
+margin-top:6px;
+margin-bottom:6px;
+border:1px solid #ccc;
+border-radius:6px;
+font-size:14px;
+
+}
+
+/* error message */
+
+.error{
+font-size:12px;
+color:red;
+margin-bottom:10px;
+}
+
+/* button */
+
+button{
+
+width:100%;
+padding:12px;
+background:#2e7d32;
+border:none;
+color:white;
+font-size:15px;
+border-radius:6px;
+cursor:pointer;
+
+}
+
+button:hover{
+
+background:#1b5e20;
+
+}
+
+/* register link */
+
+.register{
+
+text-align:center;
+margin-top:15px;
+font-size:14px;
+
+}
+
+.register a{
+
+color:#2e7d32;
+text-decoration:none;
+font-weight:bold;
+
+}
+
+.register a:hover{
+
+text-decoration:underline;
+
+}
+
+</style></head><body><div class="header"><strong>Government of India</strong>
+Pradhan Mantri Fasal Bima Yojana
+
+</div><div class="card"><div class="logo">🌿</div><div class="title"><h2>CROPIC</h2>
+<p>Crop Insurance Image Analytics</p></div><form method="post"><label>Phone Number / Aadhaar ID</label>
+
+<input type="text" name="mobile" placeholder="Enter 10-digit phone or 12-digit Aadhaar"><div class="error">Phone number or Aadhaar ID is required</div><label>Password</label>
+
+<input type="password" name="password" placeholder="Enter your password"><div class="error">Password is required</div><button type="submit">Login</button>
+
+</form><div class="register">New User? <a href="/register">Register</a>
+
+</div></div></body></html>

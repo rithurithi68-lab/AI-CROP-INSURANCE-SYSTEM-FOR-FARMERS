@@ -1,0 +1,189 @@
+<!DOCTYPE html><html>
+<head><title>Farmer Registration</title><style>
+
+body{
+margin:0;
+font-family:Arial, Helvetica, sans-serif;
+background:#f4f8f6;
+display:flex;
+justify-content:center;
+align-items:center;
+min-height:100vh;
+}
+
+/* very light agriculture background */
+
+body::before{
+content:"";
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background-image:url("https://images.unsplash.com/photo-1500382017468-9049fed747ef");
+background-size:cover;
+background-position:center;
+opacity:15;
+z-index:-1;
+}
+
+/* government header */
+
+.header{
+position:absolute;
+top:20px;
+text-align:center;
+width:100%;
+color:#333;
+}
+
+.header strong{
+font-size:16px;
+display:block;
+}
+
+.header span{
+font-size:14px;
+}
+
+/* card */
+
+.card{
+
+width:750px;
+background:white;
+padding:35px;
+border-radius:14px;
+box-shadow:0 8px 25px rgba(0,0,0,0.1);
+
+}
+
+/* logo */
+
+.logo{
+
+width:60px;
+height:60px;
+background:#e8f5e9;
+border-radius:50%;
+display:flex;
+align-items:center;
+justify-content:center;
+margin:auto;
+font-size:28px;
+
+}
+
+.title{
+
+text-align:center;
+margin-top:10px;
+margin-bottom:25px;
+
+}
+
+.title h2{
+
+margin:5px;
+color:#1b5e20;
+
+}
+
+.title p{
+
+font-size:13px;
+color:#666;
+
+}
+
+/* form grid */
+
+.form-grid{
+
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:15px;
+
+}
+
+/* inputs */
+
+input, select{
+
+width:100%;
+padding:11px;
+border:1px solid #ccc;
+border-radius:6px;
+font-size:14px;
+
+}
+
+/* button */
+
+button{
+
+width:100%;
+padding:13px;
+background:#2e7d32;
+border:none;
+color:white;
+font-size:16px;
+border-radius:6px;
+cursor:pointer;
+margin-top:15px;
+
+}
+
+button:hover{
+
+background:#1b5e20;
+
+}
+
+/* login link */
+
+.login{
+
+text-align:center;
+margin-top:15px;
+font-size:14px;
+
+}
+
+.login a{
+
+color:#2e7d32;
+text-decoration:none;
+font-weight:bold;
+
+}
+
+.login a:hover{
+
+text-decoration:underline;
+
+}
+
+</style></head><body><div class="header"><strong>Government of India</strong>
+<span>Pradhan Mantri Fasal Bima Yojana</span>
+
+</div><div class="card"><div class="logo">🌿</div><div class="title"><h2>CROPIC Farmer Registration</h2>
+<p>Crop Insurance Image Analytics System</p></div><form method="post"><div class="form-grid"><input type="text" name="name" placeholder="Farmer Name" required>
+<input type="text" name="father_name" placeholder="Father / Husband Name" required><input type="text" name="mobile" placeholder="Mobile Number" required>
+<input type="text" name="aadhaar" placeholder="Aadhaar Number" required><input type="text" name="village" placeholder="Village" required>
+<input type="text" name="taluk" placeholder="Taluk" required><input type="text" name="district" placeholder="District" required>
+<input type="text" name="state" value="Tamil Nadu"><input type="text" name="patta_no" placeholder="Patta Number" required>
+<input type="text" name="survey_no" placeholder="Survey Number" required><input type="text" name="land_area" placeholder="Land Area (Acres)" required>
+<input type="text" name="crop_name" placeholder="Crop Name" required><input type="date" name="sowing_date" required><select name="season" required>
+<option value="">Select Season</option>
+<option>Kharif</option>
+<option>Rabi</option>
+<option>Zaid</option>
+</select><input type="text" name="bank_name" placeholder="Bank Name" required>
+<input type="text" name="account_no" placeholder="Account Number" required><input type="text" name="ifsc" placeholder="IFSC Code" required>
+<input type="password" name="password" placeholder="Create Password" required></div><button type="submit">Register</button>
+
+</form><div class="login">Already Registered? <a href="/">Login</a>
+
+</div></div></body>
+</html>

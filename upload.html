@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Crop Damage Upload</title>
+<style>
+    body {
+        margin: 0;
+        font-family: "Segoe UI", sans-serif;
+        background: #e9f5ee;
+    }
+body::before{
+content:"";
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background-image:url("https://images.unsplash.com/photo-1500382017468-9049fed747ef");
+background-size:cover;
+background-position:center;
+opacity:0.7;
+z-index:-1;
+}
+
+    .container {
+        max-width: 500px;
+        margin: 50px auto;
+        background: white;
+        padding: 25px;
+        border-radius: 12px;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+
+    h2 {
+        text-align: center;
+        color: #1b5e20;
+        margin-bottom: 20px;
+    }
+
+    label {
+        font-weight: 600;
+        display: block;
+        margin-top: 10px;
+        color: #2e7d32;
+    }
+
+    input, select, textarea {
+        width: 100%;
+        padding: 10px;
+        margin-top: 5px;
+        border-radius: 6px;
+        border: 1px solid #ccc;
+        outline: none;
+        font-size: 14px;
+    }
+
+    input:focus, textarea:focus {
+        border-color: #2e7d32;
+    }
+
+    .upload-box {
+        border: 2px dashed #4caf50;
+        padding: 20px;
+        text-align: center;
+        border-radius: 8px;
+        margin-top: 10px;
+        background: #f1fff5;
+    }
+
+    .upload-box input {
+        border: none;
+    }
+
+    button {
+        width: 100%;
+        background: #2e7d32;
+        color: white;
+        padding: 12px;
+        border: none;
+        border-radius: 8px;
+        font-size: 16px;
+        margin-top: 20px;
+        cursor: pointer;
+    }
+
+    button:hover {
+        background: #1b5e20;
+    }
+
+    .footer-text {
+        text-align: center;
+        margin-top: 15px;
+        font-size: 13px;
+        color: gray;
+    }
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h2>🌱 Crop Damage Upload</h2>
+
+    <form method="POST" action="/upload" enctype="multipart/form-data">
+
+        <label>Farmer Name</label>
+        <input type="text" name="farmer_name" placeholder="Enter farmer name" required>
+
+        <label>Crop Type</label>
+       <select name="crop_type" required>
+            <option>Select crop</option>
+            <option>Rice</option>
+            <option>Wheat</option>
+            <option>Maize</option>
+            <option>Sugarcane</option>
+            <option>Other</option>
+        </select>
+
+        <label>Damage Type</label>
+        <select name="damage_type" required>
+            <option>Select damage type</option>
+            <option>Flood</option>
+            <option>Drought</option>
+            <option>Pest</option>
+            <option>Storm</option>
+            <option>Other</option>
+        </select>
+
+        <label>Upload Crop Image</label>
+        <div class="upload-box">
+            <input type="file" name="crop_image" accept="image/*" required>
+        </div>
+
+        <label>Description</label>
+       <textarea name="description" rows="3" placeholder="Brief description of crop damage"></textarea>
+
+        <button type="submit">Submit Report</button>
+    </form>
+
+    <div class="footer-text">
+        PMFBY Crop Damage Reporting System
+    </div>
+</div>
+
+</body>
+</html>

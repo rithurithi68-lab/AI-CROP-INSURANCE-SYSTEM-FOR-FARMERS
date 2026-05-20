@@ -1,0 +1,176 @@
+<!DOCTYPE html><html>
+<head><title>AI Crop Damage Analysis</title><style>
+
+body{
+    margin:0;
+    font-family:Arial, Helvetica, sans-serif;
+    background:#f4f9f4;
+}
+
+/* HEADER */
+
+.header{
+    background:#2e7d32;
+    color:white;
+    text-align:center;
+    padding:20px;
+    font-size:30px;
+    font-weight:bold;
+}
+
+/* MAIN CARD */
+
+.container{
+    display:flex;
+    justify-content:center;
+    margin-top:40px;
+}
+
+.card{
+    width:900px;
+    display:flex;
+    background:white;
+    border-radius:10px;
+    box-shadow:0px 5px 20px rgba(0,0,0,0.2);
+    overflow:hidden;
+}
+
+/* IMAGE SECTION */
+
+.image-section{
+    width:40%;
+    background:#e8f5e9;
+    padding:20px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+}
+
+.image-section img{
+    width:100%;
+    border-radius:10px;
+}
+
+/* RESULT SECTION */
+
+.result-section{
+    width:60%;
+    padding:30px;
+}
+
+.result-section h2{
+    color:#2e7d32;
+}
+
+/* RESULT BOX */
+
+.result-box{
+    background:#f8fff8;
+    border-left:6px solid #2e7d32;
+    padding:15px;
+    margin-bottom:15px;
+    font-size:18px;
+}
+
+/* PROGRESS BAR */
+
+.progress{
+width:100%;
+background:#ddd;
+border-radius:20px;
+overflow:hidden;
+}
+
+.progress-bar{
+height:20px;
+background:#4caf50;
+color:white;
+text-align:center;
+font-size:14px;
+}
+
+/* BUTTONS */
+
+.button-area{
+    margin-top:20px;
+}
+
+.button{
+    text-decoration:none;
+    background:#2e7d32;
+    color:white;
+    padding:12px 18px;
+    border-radius:6px;
+    margin-right:10px;
+}
+
+.button:hover{
+    background:#1b5e20;
+}
+
+/* FOOTER */
+
+.footer{
+    text-align:center;
+    margin-top:40px;
+    padding:15px;
+    background:#e8f5e9;
+}
+
+</style></head><body><div class="header">
+🌾 AI Crop Damage Analysis System
+</div><div class="container"><div class="card"><div class="image-section">
+<img src="{{ url_for('static', filename='uploads/' + image) }}">
+</div><div class="result-section"><h2>Crop Analysis Result</h2><div class="result-box">
+<b>Damage Type :</b> {{damage}}
+</div><div class="result-box">
+<b>Damage Confidence :</b> {{confidence}} %
+<br><br>
+<div class="progress">
+<div class="progress-bar">{{confidence}}%</div>
+<div class="result-box">
+<b>Damage Level :</b> 
+{% if confidence < 40 %}
+🟢 Low
+{% elif confidence < 70 %}
+🟡 Medium
+{% else %}
+🔴 High
+{% endif %}
+</div>
+</div></div>
+<div class="result-box">
+<b>Reason :</b> {{reason}}
+</div><div class="result-box">
+<b>Crop Survival :</b> {{life}}
+</div><div class="result-box">
+<b>Insurance Chance :</b> {{insurance}}
+</div>
+<div class="result-box">
+<b>Soil Suggestion :</b> {{soil}}
+</div>
+<div class="result-box">
+<b>AI Recommendation :</b><br>
+✔ Use proper irrigation<br>
+✔ Apply fertilizers based on soil type<br>
+✔ Monitor crop regularly for disease<br>
+✔ Consider crop insurance claim if damage is high
+</div>
+<div class="button-area"><a class="button" href="/upload">Upload Another Image</a>
+
+<a class="button" 
+href="{{ url_for('download_report', 
+damage=damage, 
+confidence=confidence, 
+reason=reason, 
+life=life, 
+insurance=insurance, 
+soil=soil, 
+image=image) }}">
+Download Report
+</a>
+
+</div></div></div></div><div class="footer">
+AI Powered Smart Agriculture System 🌱
+</div></body>
+</html>
